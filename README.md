@@ -27,6 +27,8 @@ Native Linux (GTK4 / libadwaita + `/dev/hidraw*`) configuration software for the
 Run these commands from the repository folder:
 
 ```bash
+clone https://github.com/eye-god-ctrl/Phantom-II-VX6-Mouse-Software-linux
+cd Phantom-II-VX6-Mouse-Software-linux
 sudo pacman -S --needed base-devel
 makepkg -si
 ```
