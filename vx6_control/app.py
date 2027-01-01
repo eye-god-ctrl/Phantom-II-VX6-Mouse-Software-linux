@@ -179,11 +179,10 @@ class VX6Window(Adw.ApplicationWindow):
                 transient_for=self,
                 heading="USB HID Permission Required",
                 body=(
-                    f"Detected {target.name} on {target.hidraw_path}, but current user lacks read/write access.\n\n"
-                    "Run this command in a terminal to grant access:\n"
-                    "sudo rm -f /etc/udev/rules.d/99-fantech-vx6.rules && "
-                    "sudo cp 60-fantech-vx6.rules /etc/udev/rules.d/ && "
-                    "sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=hidraw"
+                    f"Detected {target.name} on {target.hidraw_path}, but the current user lacks read/write access.\n\n"
+                    "Reload the udev rules and replug the mouse:\n"
+                    "sudo udevadm control --reload-rules && "
+                    "sudo udevadm trigger --subsystem-match=hidraw"
                 ),
             )
             dlg.add_response("ok", "OK")

@@ -157,7 +157,7 @@ class VX6Device:
         if not target.accessible:
             return (
                 False,
-                f"Permission denied on {target.hidraw_path}. Install 99-fantech-vx6.rules to /etc/udev/rules.d/.",
+                f"Permission denied on {target.hidraw_path}. Reload udev rules and replug the mouse.",
             )
         try:
             self._fd = os.open(target.hidraw_path, os.O_RDWR)

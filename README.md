@@ -1,11 +1,16 @@
 # Fantech Phantom II VX6 — Linux Control Software
 
-<img width="200" height="200" alt="image" src="https://github.com/user-attachments/assets/685fa3db-84c1-4599-9d01-6c32fcbfd080" />
-
-<img width="1656" height="1000" alt="image" src="https://github.com/user-attachments/assets/e24631b3-34c1-436b-a36f-229f2a9452f4" />
-
+<p align="center">
+  <img width="200" height="200" alt="Fantech Phantom II VX6 logo" src="https://github.com/user-attachments/assets/685fa3db-84c1-4599-9d01-6c32fcbfd080" />
+</p>
 
 Native Linux (GTK4 / libadwaita + `/dev/hidraw*`) configuration software for the **Fantech Phantom II VX6** (`VID 0x30FA`, `PID 0x1040` / `0x1201`), reverse-engineered from `Phantom_II_VX6_Software_V1.0_2023032400.exe` (`Gaming Mouse 3.0.exe`).
+
+## Screenshot
+
+<p align="center">
+  <img width="900" alt="VX6 Control application screenshot" src="https://github.com/user-attachments/assets/e24631b3-34c1-436b-a36f-229f2a9452f4" />
+</p>
 
 ## Features
 - **4 Profiles**: Office, Game I, Game II, Game III
@@ -17,22 +22,64 @@ Native Linux (GTK4 / libadwaita + `/dev/hidraw*`) configuration software for the
 - **Import / Export / Reset**: Supports native JSON profiles and importing Windows `config.ini` files
 - **CLI Mode**: Headless control via `--cli` / `--list-devices`
 
-## USB HID Permissions (udev)
-Install the udev rule so your user can access the mouse without root:
+## Install on Arch Linux
+
+Run these commands from the repository folder:
+
 ```bash
-sudo cp 60-fantech-vx6.rules /etc/udev/rules.d/
-sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=hidraw
+sudo pacman -S --needed base-devel
+makepkg -si
 ```
-(Unplug and replug the mouse if permissions don't update immediately.)
+
+The package installs:
+- `/usr/bin/vx6-control`
+- the **Fantech Phantom II VX6 Control** desktop shortcut
+- the udev rule for the mouse in `/usr/lib/udev/rules.d/60-fantech-vx6.rules`
+
+For Music-Lighting audio capture, install the optional audio packages:
+
+```bash
+sudo pacman -S --needed pipewire-audio libpulse
+```
 
 ## Running
+
+Launch **Fantech Phantom II VX6 Control** from the application menu, or run:
+
+```bash
+vx6-control
+```
+
+CLI examples:
+```bash
+vx6-control --list-devices
+vx6-control --cli --dpi-stage 2
+vx6-control --cli --led-mode 7 --brightness 4
+vx6-control --cli --apply
+```
+
+To run directly from the source folder without installing the package:
 ```bash
 ./vx6-control
 ```
-CLI examples:
+
+## USB HID Permissions
+
+The package installs the udev rule automatically. If the app reports permission denied, reload the rules and replug the mouse:
+
 ```bash
-./vx6-control --list-devices
-./vx6-control --cli --dpi-stage 2
-./vx6-control --cli --led-mode 7 --brightness 4
-./vx6-control --cli --apply
-``` organize this readme images proply
+sudo udevadm control --reload-rules
+sudo udevadm trigger --subsystem-match=hidraw
+```
+
+When running directly from the source folder without installing the package, install the included rule first:
+
+```bash
+sudo cp 60-fantech-vx6.rules /etc/udev/rules.d/60-fantech-vx6.rules
+sudo udevadm control --reload-rules
+sudo udevadm trigger --subsystem-match=hidraw
+```
+
+## Roadmap
+
+See [roadmap.md](roadmap.md) for the future Blood/Rust rewrite idea.

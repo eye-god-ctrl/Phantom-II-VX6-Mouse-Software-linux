@@ -22,3 +22,12 @@ config.json
 .idea/
 .DS_Store
 *~
+
+# Arch makepkg build output
+/src/
+/pkg/
+/*.pkg.tar*
+
+# Local agent tooling
+.agents/
+.codegraph/
